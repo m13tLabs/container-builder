@@ -55,6 +55,8 @@ manifest-tool push from-args \
 - CI ([ci.yml](.github/workflows/ci.yml)) lints, builds and smoke tests
   ([smoke_test.sh](smoke_test.sh)) via the shared
   [docker-ci](https://github.com/m13tLabs/gh-actions-templates) template.
+- A scheduled run every Monday 04:00 UTC releases a patch version (published,
+  not draft) if there are commits since the last tag; otherwise it is skipped.
 - Releases ([release.yml](.github/workflows/release.yml)) are started manually
   (patch/minor/major/custom) and use the shared `docker-release` template: it
   bumps `config.json`, updates `CHANGELOG.md`, pushes multi-arch images and
