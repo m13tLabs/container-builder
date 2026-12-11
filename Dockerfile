@@ -5,7 +5,7 @@ ARG BUILDKIT_VERSION=v0.35.2
 FROM mplatform/manifest-tool:${MANIFEST_TOOL_VERSION} AS manifest-tool
 FROM moby/buildkit:${BUILDKIT_VERSION} AS buildkit
 
-FROM alpine:3.22
+FROM alpine:3.25
 # git/pigz/xz are runtime deps of buildkitd (git contexts, layer compression)
 # hadolint ignore=DL3018
 RUN apk add --no-cache skopeo ca-certificates git pigz xz
