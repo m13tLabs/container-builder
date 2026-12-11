@@ -7,6 +7,7 @@ FROM moby/buildkit:${BUILDKIT_VERSION} AS buildkit
 
 FROM alpine:3.22
 # git/pigz/xz are runtime deps of buildkitd (git contexts, layer compression)
+# hadolint ignore=DL3018
 RUN apk add --no-cache skopeo ca-certificates git pigz xz
 COPY --from=manifest-tool /manifest-tool /usr/local/bin/manifest-tool
 COPY --from=buildkit /usr/bin/buildctl /usr/bin/buildkitd /usr/bin/buildkit-runc /usr/bin/buildctl-daemonless.sh /usr/local/bin/
